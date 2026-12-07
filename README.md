@@ -105,6 +105,8 @@ Random TFs: `python workflow/scripts/pick_random_tfs.py --links <links file> --e
 ```
 celloracle_ko_general_workflow/
   Snakefile
+  LICENSE
   config/            config_example.yaml
+  envs/              snakemake.yaml, celloracle.yaml
   workflow/scripts/  common.py, fit_grn.py, simulate_ko.py, plot_figures.py, pick_random_tfs.py
 ```
