@@ -8,7 +8,7 @@ Steps: fit_grn (slow, skipped when `reuse_oracle` is set) -> simulate_ko (one jo
 """
 from pathlib import Path
 
-PY = config["python"]                                   # python of the `celloracle` environment
+PY = config.get("python", "python")                     # python of the `celloracle` env; set it with --config python=...
 SCRIPTS = Path(workflow.basedir) / "workflow" / "scripts"
 OUT = f"results/celloracle_ko/{config['run_name']}"
 KOS = config["knockouts"]                               # name -> list of genes set to 0

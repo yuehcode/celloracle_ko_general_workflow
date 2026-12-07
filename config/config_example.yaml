@@ -2,7 +2,6 @@
 # The genes are only an example of how to fill in the file: replace them with your own question.
 # Paths are relative to the project root; run snakemake from there.
 run_name: example
-python: /opt/anaconda3/envs/celloracle/bin/python      # python of the `celloracle` conda env
 
 inputs:
   rna: data/processed/erythroid_rna.h5ad               # needs layers['raw_count'] and var['keep_for_GRN']

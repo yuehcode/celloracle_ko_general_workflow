@@ -12,11 +12,13 @@ Scope: **from the RNA object and base GRN onwards.**
 Run from the project root (the folder that contains this workflow folder and `data/`):
 
 ```bash
-snakemake -s celloracle_ko_general_workflow/Snakefile --configfile celloracle_ko_general_workflow/config/config_example.yaml --cores 4 --resources mem_mb=12000
+snakemake -s celloracle_ko_general_workflow/Snakefile --configfile celloracle_ko_general_workflow/config/config_example.yaml \
+  --config python=/path/to/envs/celloracle/bin/python --cores 4 --resources mem_mb=12000
 ```
 
-`snakemake` is installed in its own conda env; the steps themselves run with the python of the `celloracle` env, which is set in the config
-(`python:`). Add `-n` for a dry run (shows what would be done).
+`snakemake` is installed in its own conda env; the steps themselves run with the python of the `celloracle` env. Its path differs between
+computers, so it is not stored in the config: pass it with `--config python=...` (find it with `conda activate celloracle`, then `which python`).
+Add `-n` for a dry run (shows what would be done).
 
 Outputs go to `results/celloracle_ko/<run_name>/`:
 
@@ -50,7 +52,7 @@ to show how the file is filled in.
 | Key | Meaning |
 |---|---|
 | `run_name` | output folder name |
-| `python` | python of the `celloracle` env |
+| `python` | python of the `celloracle` env; usually given on the command line (`--config python=...`) rather than in the file |
 | `inputs` | RNA h5ad (needs `layers['raw_count']` and `var['keep_for_GRN']`), base GRN parquet, cluster column, embedding, stage order |
 | `grn` | ridge `alpha`, link p-value, `top_n` (`none` = relaxed filter: all links with p <= `p`), KNN `k` fraction, `seed` |
 | `reuse_oracle` | path of an already fitted, saved Oracle: skips `fit_grn`. Remove the line to fit from scratch |
