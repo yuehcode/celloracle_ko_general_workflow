@@ -7,6 +7,16 @@ Scope: **from the RNA object and base GRN onwards.**
 
 <!-- TODO: Inputs section — what the RNA h5ad and base GRN must contain and how to make them -->
 
+## Environments
+
+Two conda environments (exported on macOS, Apple silicon):
+
+    conda env create -f celloracle_ko_general_workflow/envs/snakemake.yaml
+    conda env create -f celloracle_ko_general_workflow/envs/celloracle.yaml
+
+`snakemake` runs the workflow; `celloracle` runs the steps (its python is passed with `--config python=...`).
+On other systems some pinned versions may not exist; loosen them if `conda env create` fails.
+
 ## Quick start
 
 Run from the project root (the folder that contains this workflow folder and `data/`):
