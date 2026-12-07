@@ -1,0 +1,20 @@
+# macOS / RStudio
+.DS_Store
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# Python
+__pycache__/
+
+# Snakemake bookkeeping and outputs
+.snakemake/
+results/
+
+# Data (never commit)
+data/
+*.h5ad
+*.oracle
+*.links
+*.parquet
+*.hdf5

@@ -1,0 +1,47 @@
+# Example config: knock out RUNX1, FLI1 and both together; read out ITGA2B.
+# The genes are only an example of how to fill in the file: replace them with your own question.
+# Paths are relative to the project root; run snakemake from there.
+run_name: example
+python: /opt/anaconda3/envs/celloracle/bin/python      # python of the `celloracle` conda env
+
+inputs:
+  rna: data/processed/erythroid_rna.h5ad               # needs layers['raw_count'] and var['keep_for_GRN']
+  base_grn: data/celloracle/base_GRN_thr0.2.parquet    # base GRN from a motif scan
+  cluster_column: cell_type
+  embedding: X_umap
+  stages: [HSC, MK/E prog, Proerythroblast, Erythroblast, Normoblast]
+
+grn:                         # used only when the GRN is fitted here (no reuse_oracle)
+  alpha: 10
+  p: 0.001
+  top_n: none                # none = relaxed filter (all links with p <= 0.001); a number = keep the top-N links per stage
+  knn_k_fraction: 0.025
+  seed: 0                    # best-effort seed; the bagging step of CellOracle is not guaranteed to be reproducible
+
+# Skip the slow GRN fit and use an Oracle that was already fitted and saved (delete this line to fit from scratch)
+reuse_oracle: data/celloracle/erythroid_relaxed.celloracle.oracle
+
+simulation:
+  n_propagation: 3
+
+knockouts:                   # name: [genes set to 0]; several genes = combined knock-out
+  RUNX1: [RUNX1]
+  FLI1: [FLI1]
+  RUNX1+FLI1: [RUNX1, FLI1]
+
+random_control:              # fixed list so every run uses the same TFs; create one with workflow/scripts/pick_random_tfs.py
+  tfs: [STAT4, ID2, LEF1, SMAD1, NR4A1, XBP1, THAP1, MEF2C, FOXO1, GATA2, NFE2, STAT6]
+
+readouts:                    # name: gene list; one bar chart each (several genes = their mean)
+  ITGA2B: [ITGA2B]
+
+heatmaps:                    # gene groups chosen before looking at the results
+  - name: A_knocked_out_TFs
+    title: "A. Knocked-out TFs and related TFs"
+    genes: [RUNX1, FLI1, ERG, MEIS1, NFE2]
+    scale: per_panel
+  - name: B_lineage_markers
+    title: "B. Lineage marker genes"
+    genes: [ITGA2B, MPO, ELANE, LYZ]
+    scale: shared
+    annotate: true
