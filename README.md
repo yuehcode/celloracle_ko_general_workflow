@@ -5,7 +5,18 @@ runs a random-TF control, and draws the heatmaps and bar charts. Everything (dat
 
 Scope: **from the RNA object and base GRN onwards.**
 
-<!-- TODO: Inputs section — what the RNA h5ad and base GRN must contain and how to make them -->
+## Inputs
+
+| Input | What it must contain |
+|---|---|
+| RNA object (`.h5ad`) | raw counts in `layers['raw_count']`; a boolean `var['keep_for_GRN']` marking the genes to model (for example highly variable genes plus genes of interest); a cluster / stage column in `obs` (`cluster_column`); a 2-D embedding in `obsm` (`embedding`, e.g. `X_umap`) |
+| Base GRN (`.parquet`) | CellOracle base GRN: one row per peak / gene, one column per TF (1 = motif present) |
+
+Ways to get a base GRN:
+- from your own scATAC-seq data: peak-to-gene links (e.g. Cicero co-accessibility) and a motif scan, as in the CellOracle tutorials;
+- without ATAC data: a promoter base GRN shipped with CellOracle, e.g. `celloracle.data.load_human_promoter_base_GRN()` or `load_mouse_promoter_base_GRN()`.
+
+Large inputs are not part of this repository; put them under `data/` in the project root (paths are set in the config).
 
 ## Environments
 
